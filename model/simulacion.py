@@ -3,6 +3,7 @@ Procesos DES con SimPy — Cadena de Frio
 """
 
 import simpy
+from typing import Generator
 from model.parametros import Parametros
 from model.metricas import Metricas
 from core.variables_aleatorias import GeneradorVA
@@ -16,8 +17,9 @@ def proceso_lote(
     params: Parametros,
     metricas: Metricas,
     gen: GeneradorVA,
-):
+) -> Generator:
     t_llegada = env.now
+    metricas.total_lotes += 1
     metricas.log_eventos.append((env.now, 'llegada'))
 
     with muelles.request() as req:
@@ -34,7 +36,6 @@ def proceso_lote(
         t_fallo = gen.exponencial(params.lambda_rupt)
         if t_fallo <= t_espera_camara:
             metricas.rupturas += 1
-            metricas.total_lotes += 1
             metricas.log_eventos.append((env.now, 'ruptura'))
             return
 
@@ -43,7 +44,6 @@ def proceso_lote(
 
     if gen.bernoulli(params.p_rechazo):
         metricas.rechazados += 1
-        metricas.total_lotes += 1
         metricas.log_eventos.append((env.now, 'rechazo'))
         return
 
@@ -51,7 +51,6 @@ def proceso_lote(
     yield env.timeout(t_despacho)
 
     metricas.entregados += 1
-    metricas.total_lotes += 1
     metricas.tiempos_sistema.append(env.now - t_llegada)
     metricas.tiempos_despacho.append(t_despacho)
     metricas.log_eventos.append((env.now, 'entrega'))
@@ -64,7 +63,7 @@ def fuente_camiones(
     inspectores: simpy.Resource,
     metricas: Metricas,
     gen: GeneradorVA,
-):
+) -> Generator:
     lote_id = 0
     while True:
         yield env.timeout(gen.exponencial(params.lambda_arr))
