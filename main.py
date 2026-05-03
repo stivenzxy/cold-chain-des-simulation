@@ -5,6 +5,7 @@ from model.parametros import Parametros, INSP_MANUAL, INSP_IOT
 from model.metricas import Metricas
 from model.simulacion import fuente_camiones
 from output.graficas import graficar
+from core.estadisticas import correr_replicas, imprimir_replicas
 
 
 def simular(params: Parametros, duracion_h: float = 24.0, semilla: int = 42) -> Metricas:
@@ -49,12 +50,13 @@ def imprimir_comparativo(m1: Metricas, m2: Metricas) -> None:
     print(f"  - IoT reduce rechazos en                {red_q:>5.1f} pp")
     print(f"  - Tasa de entrega exitosa mejora en     {mej_e:>5.1f} pp")
     print(f"  {'-' * 54}")
-    print(f"  Deteccion temprana -> menos perdidas -> operacion mas eficiente.")
+    print(f"  Favorece deteccion temprana -> menos perdidas -> operacion mas eficiente.")
 
 
 if __name__ == "__main__":
     DURACION = 24
     SEMILLA  = 42
+    N_REPLICAS_PRUEBA = 100
 
     print(f"\n{'=' * 58}")
     print(f"  SIMULACION: CADENA DE FRIO")
@@ -62,12 +64,17 @@ if __name__ == "__main__":
     print(f"{'=' * 58}")
 
     print("\n[*] Monitoreo Manual ...")
-    r1 = simular(INSP_MANUAL, DURACION, SEMILLA)
+    s1 = simular(INSP_MANUAL, DURACION, SEMILLA)
 
     print("[*] Sensores IoT ...")
-    r2 = simular(INSP_IOT, DURACION, SEMILLA)
+    s2 = simular(INSP_IOT, DURACION, SEMILLA)
 
-    r1.imprimir()
-    r2.imprimir()
-    imprimir_comparativo(r1, r2)
-    graficar(r1, r2, DURACION)
+    s1.imprimir()
+    s2.imprimir()
+    imprimir_comparativo(s1, s2)
+    graficar(s1, s2, DURACION)
+
+    print(f"\n[*] Corriendo {N_REPLICAS_PRUEBA} replicas por escenario ...")
+    rep_manual = correr_replicas(INSP_MANUAL, N_REPLICAS_PRUEBA, duracion_h=DURACION)
+    rep_iot    = correr_replicas(INSP_IOT, N_REPLICAS_PRUEBA, duracion_h=DURACION)
+    imprimir_replicas(rep_manual, rep_iot)

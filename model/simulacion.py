@@ -1,7 +1,3 @@
-"""
-Procesos DES con SimPy — Cadena de Frio
-"""
-
 import simpy
 from typing import Generator
 from model.parametros import Parametros
