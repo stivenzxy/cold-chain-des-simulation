@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Resultados generados
+output/resultados_simulacion.png
+
+# Documentación y enunciados
+*.md
+*.png
+
+# IDEs
+.vscode/
+.idea/
