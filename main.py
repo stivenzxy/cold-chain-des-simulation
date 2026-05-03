@@ -1,7 +1,7 @@
 import simpy
 from core.gcm import GeneradorCongruencialMixto
 from core.variables_aleatorias import GeneradorVA
-from model.parametros import Parametros, ESCENARIO_1, ESCENARIO_2
+from model.parametros import Parametros, INSP_MANUAL, INSP_IOT
 from model.metricas import Metricas
 from model.simulacion import fuente_camiones
 from output.graficas import graficar
@@ -61,11 +61,11 @@ if __name__ == "__main__":
     print(f"  DES con SimPy | GCM propio | {DURACION}h | Semilla {SEMILLA}")
     print(f"{'=' * 58}")
 
-    print("\n[*] Escenario 1 — Monitoreo Manual ...")
-    r1 = simular(ESCENARIO_1, DURACION, SEMILLA)
+    print("\n[*] Monitoreo Manual ...")
+    r1 = simular(INSP_MANUAL, DURACION, SEMILLA)
 
-    print("[*] Escenario 2 — Sensores IoT ...")
-    r2 = simular(ESCENARIO_2, DURACION, SEMILLA)
+    print("[*] Sensores IoT ...")
+    r2 = simular(INSP_IOT, DURACION, SEMILLA)
 
     r1.imprimir()
     r2.imprimir()

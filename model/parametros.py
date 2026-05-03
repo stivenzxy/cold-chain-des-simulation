@@ -1,21 +1,13 @@
-"""
-Parámetros de los escenarios de simulación.
-Todas las unidades de tiempo en HORAS.
-"""
-
 from dataclasses import dataclass
-
 
 @dataclass
 class Parametros:
-    """Configuración completa de un escenario."""
-
     nombre: str
 
-    # Llegadas — inter-arrivals ~ Exp(λ_arr)
+    # Llegadas ~ Exp(λ_arr)
     lambda_arr: float
 
-    # Descargue — Normal(μ, σ)
+    # Descargue ~ Normal(μ, σ)
     mu_descarga: float
     sigma_descarga: float
 
@@ -38,32 +30,28 @@ class Parametros:
     num_inspectores: int = 2
 
 
-# ── Escenario 1: Monitoreo Manual ────────────────────────────────────────────
-
-ESCENARIO_1 = Parametros(
-    nombre         = "Escenario 1 — Monitoreo Manual",
-    lambda_arr     = 4.0,
-    mu_descarga    = 0.50,
-    sigma_descarga = 0.08,
-    lambda_rupt    = 1.20,
-    a_insp         = 0.30,
-    m_insp         = 0.50,
-    b_insp         = 1.00,
-    p_rechazo      = 0.15,
-    mu_despacho    = 3.00,
+INSP_MANUAL = Parametros(
+    nombre         = "Monitoreo Manual",
+    lambda_arr     = 4.0,   # camiones/hora
+    mu_descarga    = 0.50,  # horas
+    sigma_descarga = 0.08,  # horas
+    lambda_rupt    = 1.20,  # fallos/hora
+    a_insp         = 0.30,  # horas
+    m_insp         = 0.50,  # horas
+    b_insp         = 1.00,  # horas
+    p_rechazo      = 0.15,  # probabilidad
+    mu_despacho    = 3.00,  # despachos/hora
 )
 
-# ── Escenario 2: Sensores IoT ────────────────────────────────────────────────
-
-ESCENARIO_2 = Parametros(
-    nombre         = "Escenario 2 — Sensores IoT",
-    lambda_arr     = 4.0,
-    mu_descarga    = 0.50,
-    sigma_descarga = 0.08,
-    lambda_rupt    = 0.25,
-    a_insp         = 0.10,
-    m_insp         = 0.25,
-    b_insp         = 0.50,
-    p_rechazo      = 0.05,
-    mu_despacho    = 3.00,
+INSP_IOT = Parametros(
+    nombre         = "Sensores IoT",
+    lambda_arr     = 4.0,   # camiones/hora
+    mu_descarga    = 0.50,  # horas
+    sigma_descarga = 0.08,  # horas
+    lambda_rupt    = 0.25,  # fallos/hora
+    a_insp         = 0.10,  # horas
+    m_insp         = 0.25,  # horas
+    b_insp         = 0.50,  # horas
+    p_rechazo      = 0.05,  # probabilidad
+    mu_despacho    = 3.00,  # despachos/hora
 )
