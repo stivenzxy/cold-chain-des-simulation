@@ -64,7 +64,7 @@ def graficar(m1: Metricas, m2: Metricas, duracion_h: float) -> None:
     # ── 3. Boxplot tiempo en sistema ──────────────────────────────────────────
     ax = axes[1, 0]
     data   = [[t * 60 for t in m.tiempos_sistema] for m in (m1, m2) if m.tiempos_sistema]
-    labels = [m.nombre.split('—')[1].strip() for m in (m1, m2) if m.tiempos_sistema]
+    labels = [m.nombre for m in (m1, m2) if m.tiempos_sistema]
     bp = ax.boxplot(data, labels=labels, patch_artist=True, widths=0.4)
     for patch, color in zip(bp['boxes'], ['#e74c3c', '#2ecc71']):
         patch.set_facecolor(color)
